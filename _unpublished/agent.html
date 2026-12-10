@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+  NOT LIVE (card #1146). GitHub Pages builds this repo with Jekyll, which never publishes
+  folders whose names start with "_", so this page is not on the website.
+
+  It goes live in the same step that switches Send all on for pilot households
+  (SEND_ALL, step f of docs/plans/agent-switch-on.md in the app repo, card #1109), not before:
+    1. git mv _unpublished/agent.html agent.html   (links below are written for the site root)
+    2. delete the <meta name="robots" content="noindex"> line below
+    3. add <a href="agent.html">Your job agent</a> to the main nav on index.html and privacy.html
+    4. change the index.html FAQ "Does it apply for jobs for me?" to point here
+  The "Planned" section stays marked planned until FOLLOW_UPS (step g) is on.
+  Every sentence here comes from src/getmeajob/chat/facts.md ({{apply_queue}} and {{send_all}}
+  paragraphs) or the live index.html; change it if they change.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your job agent · GetMeAJob</title>
+<meta name="description" content="Tavvo, GetMeAJob's job agent: with your say-so it picks jobs that fit you overnight, writes a CV and cover letter for each, and sends nothing until you tap.">
+<meta name="theme-color" content="#F6F8FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/gmj.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="32" height="32"> GetMeAJob</a>
+    <nav class="site-nav" aria-label="Main"><a href="./#how">How it works</a><a href="agent.html" aria-current="page">Your job agent</a><a href="./#faq">FAQ</a><a href="privacy.html">Privacy</a><a class="nav-cta" href="https://api.getmeajob.vhanp.com/web/chat">Sign in</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <p class="pilot">It is in a small private pilot, open only to invited people.</p>
+      <h1 id="title">Your job search, worked on while you sleep.</h1>
+      <p class="lead">Tavvo is the job agent inside GetMeAJob. If you say yes, each night it can pick jobs that fit you and write a CV and cover letter for each one, ready in your 08:00 message. Nothing goes to an employer until you tap.</p>
+      <div class="hero-actions">
+        <a class="button" href="mailto:support@getmeajob.vhanp.com?subject=GetMeAJob%20invite">Ask for an invite</a>
+        <a class="button secondary" href="#control">What it never does</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-agent">
+  <div class="wrap">
+    <div class="section-head"><h2 id="how-agent">How it works</h2></div>
+    <ol class="steps">
+      <li><strong>Set up once:</strong> your CV, your profile, and the jobs, towns and pay you want.</li>
+      <li><strong>Say yes to overnight work.</strong> It is off until you turn it on. In Telegram, send <code>/privacy</code> and tap Turn on overnight work. You can turn it off there at any time.</li>
+      <li><strong>It works overnight.</strong> Each night it can pick up to 3 jobs that fit you (10 a week at most, and you can choose fewer) and write a CV and cover letter for each, from your own facts.</li>
+      <li><strong>Your 08:00 message</strong> lists them with the PDFs. They are in <code>/applications</code> too.</li>
+      <li><strong>Tap Send all, or don't.</strong> For up to 3 of those jobs that take applications by email, one tap sends just those from your own Gmail. For jobs that need a website form, you apply yourself; on a computer, the Chrome extension can fill the form and you press Submit.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="control">
+  <div class="wrap">
+    <div class="section-head"><h2 id="control">You stay in control</h2></div>
+    <ul class="trust">
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/></svg><div><strong>Off until you say yes.</strong> <span>Nobody gets overnight work unless they turn it on themselves.</span></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><strong>Nothing sent without your tap.</strong> <span>Send all sends only the emails shown in that morning's message, to the address shown, with the files shown. Each is checked again first and sent only once, on working days between 08:30 and 17:30 UK time.</span></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><div><strong>Stop at any time.</strong> <span><code>/pause</code> stops it until you send <code>/resume</code>. <code>/privacy</code> turns overnight work off.</span></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Your real facts only.</strong> <span>Every document is checked against your own profile. It never puts in a number, employer or qualification you don't have.</span></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg><div><strong>It doesn't pile up.</strong> <span>While 3 jobs are waiting untouched, it writes no more. A job left untouched for 7 days, or past its closing date, is dropped.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="planned">
+  <div class="wrap">
+    <div class="section-head"><h2 id="planned">Planned, not switched on yet</h2></div>
+    <p>Follow-ups: a chase when an employer hasn't replied, and a thank-you after an interview, shown in the 08:00 message for you to send with one tap. Until this is switched on, Tavvo writes a follow-up note for you to copy and send yourself.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq">
+  <div class="wrap faq">
+    <div class="section-head"><h2 id="faq">Questions</h2></div>
+    <details><summary>Does it apply for me?</summary><p>Only by email, only once you have turned on overnight work and connected Gmail with sending on (<code>/inbox</code>), and only when you tap Send all. For website forms, you apply yourself; the Chrome extension can fill most forms (not LinkedIn, Indeed or Totaljobs) and you check it and press Submit.</p></details>
+    <details><summary>Does it need my Gmail?</summary><p>Only for Send all. Without Gmail, overnight work still writes your CV and cover letter for each job, and you apply yourself.</p></details>
+    <details><summary>What does it cost?</summary><p>What Tavvo prepares overnight uses no credits during the pilot. It notes what each would have cost.</p></details>
+    <details><summary>Who sees my information?</summary><p>It is stored in the UK (London), except review samples you agree to share. To read your CV and write documents, text is sent to Anthropic, a US AI company. See the <a href="privacy.html">privacy policy</a> for the details.</p></details>
+    <details><summary>How do I stop?</summary><p>Send <code>/pause</code> to stop it until you send <code>/resume</code>, or turn overnight work off in <code>/privacy</code>. <code>/delete</code> removes everything held about you (a record of any payment you made is kept, for accounting, as are the extension's fill counts (stored without your account) and your Telegram ID on the invite list; backups clear within 42 days).</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Contact: <a href="mailto:support@getmeajob.vhanp.com">support@getmeajob.vhanp.com</a></p>
+    <nav aria-label="Footer"><a href="privacy.html">Privacy policy</a></nav>
+  </div>
+</footer>
+</body>
+</html>
