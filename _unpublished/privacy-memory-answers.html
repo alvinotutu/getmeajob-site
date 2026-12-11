@@ -1,0 +1,55 @@
+<!--
+  NOT LIVE (GetMeAJob cards #1377 and #1382). GitHub Pages builds this repo with Jekyll, which never
+  publishes folders whose names start with "_", so nothing here is on the website. This file is
+  not a page: it holds two ready-to-swap sections for privacy.html. Each goes live in the same
+  step as its switch, not before, and never claims a feature that is still off.
+
+  BLOCK A, longer memory: goes live when LONG_MEMORY is switched on (cards #1279-#1287).
+    1. Check that the sensitive Yes card (card #1287, MEMORY_SENSITIVE_ASK) and the one-line
+       history and 12-month warning (card #1286, REC_FORGET_ON_LINE, MEMORY_AGE_WARN) are merged
+       and say what this block quotes. If one is not merged, delete its paragraph before going live.
+    2. Paste BLOCK A into privacy.html straight after the "Your job records" section (#job-records).
+    3. Add <li><a href="#longer-memory">Longer memory (optional)</a></li> to the "On this page"
+       list after the #job-records entry.
+    4. Add BLOCK A's retention sentence to the end of "How long it is kept".
+    5. Change "Last updated" to the switch-on date.
+  The quoted consent is MEMORY_CONSENT in src/getmeajob/notify/messages_gated.py, which must match
+  this page word for word: if it changes, change this quote in the same step.
+
+  BLOCK B, stored form answers: goes live when COMPLETE (complete.ENABLED, card #1362) is
+  switched on.
+    1. Paste BLOCK B into privacy.html straight after "The browser extension (optional)" (#extension).
+    2. Add <li><a href="#form-answers">Answers for job forms (optional)</a></li> to the
+       "On this page" list after the #extension entry.
+    3. Add BLOCK B's retention sentence to the end of "How long it is kept".
+    4. Change "Last updated" to the switch-on date.
+
+  Sources (app repo): docs/dpia-assistant.md (the "Longer memory" and "Stored form answers" rows,
+  Retention, the sensitive-item paragraph, the risk table), src/getmeajob/chat/facts.md ({{memory:}})
+  and src/getmeajob/notify/messages_gated.py. Change this file if they change.
+-->
+
+<!-- ===== BLOCK A: LONG_MEMORY ===== -->
+<h2 id="longer-memory">Longer memory (optional)</h2>
+<p>Longer memory is off unless you say yes. Tavvo asks you on its own, with Yes or No thanks, and you can turn it on later in <code>/privacy</code>. When it asks, it says:</p>
+<blockquote>
+<p>Tavvo can remember more, so you don't have to repeat yourself: what you prefer, what you've decided, your plans and how interviews went. It tells you when it notes something, and tries not to note health, religion, immigration or money worries unless you ask.</p>
+<p>Tavvo remembers what it has learned about your job search until you remove it, turn memory off or delete your account. If you don't use Tavvo for 12 months, it warns you and then deletes it. The chat itself is deleted after 7 days.</p>
+</blockquote>
+<p>What it keeps are short items about your job search: facts, preferences, decisions, plans and interview notes, each marked "you said" or "Tavvo noticed", with where it came from and the date. They are made from your own words and Tavvo's own records, never from the text of an advert or an email. Every item is shown in <code>/memory</code>, where you can remove it, or tap Forget everything. When Tavvo notes something from a day's chat, it tells you the next morning in one line.</p>
+<p><strong>Personal things you ask it to remember.</strong> Only when you say outright "remember that I…" about something personal does Tavvo keep it, and only after a separate card that quotes your words and says: "I'll keep it only if you tap Yes, and use it to help you in our chats. I won't use it to score jobs or decide which ones you can apply for, and I won't put it in a CV, letter, form or email unless you ask me to for that one. /memory lists it first, marked sensitive, and you can remove it there at any time." If you tap No, nothing is kept and you are not asked about the same words again.</p>
+<p><strong>One line about each past job.</strong> When the record of a job you applied for is forgotten (see <a href="#job-records">Your job records</a>), one line about it stays: employer, role, month applied, stage reached and outcome, made from Tavvo's own records. Only jobs you applied for keep a line. The job's card tells you before: "On {date} I'll forget this job's details and keep one line about it." Forget this job removes the whole record and keeps no line.</p>
+<p><strong>The 12-month rule.</strong> If you haven't used Tavvo for 11 months, it sends you one message with the date it will delete what it remembers; send it any message before then to keep it. At 12 months, everything longer memory keeps, the one-line history too, is deleted.</p>
+<p>To answer you, Tavvo sends Anthropic a small block of your main preferences and at most 8 items that fit your message, never older chat word for word, on the same terms as the rest of your chat (see <a href="#who-processes-your-data-outside-the-uk">Who processes your data outside the UK</a>). Turning memory off (<code>/memory</code>, or Withdraw in <code>/privacy</code>) deletes at once what Tavvo noticed, the one-line history and your chat older than a day; notes you asked for stay. <code>/export</code> includes what it remembers and <code>/delete</code> removes it.</p>
+<!-- BLOCK A retention sentence, for the end of "How long it is kept": -->
+<p>With longer memory, what Tavvo remembers is kept until you remove it, turn memory off or delete your account, or for 12 months after you last used Tavvo (with a warning at 11 months), and your chat messages are kept for 7 days.</p>
+<!-- ===== END BLOCK A ===== -->
+
+<!-- ===== BLOCK B: COMPLETE ===== -->
+<h2 id="form-answers">Answers for job forms (optional)</h2>
+<p>In <code>/answers</code> you can save what you would say when a job form asks your nationality, whether you are happy to relocate, your current salary, your notice period and when you could start. They are your own words or taps, up to 80 characters each; current salary is optional, and you can skip it.</p>
+<p>They are used only once you confirm them in the browser extension, and never used to decide anything about you. They are never suggested or changed by AI, never sent to an AI company and never logged. Only a value you confirmed goes to your own browser extension, which puts it only into a box whose label asks for it, never into equality monitoring questions or someone else's section. Your nationality never says anything about your right to work. If you change an answer, it is not used again until you confirm it in the extension.</p>
+<p>You can see, change or remove each one in <code>/answers</code>. <code>/export</code> includes them and <code>/delete</code> removes them.</p>
+<!-- BLOCK B retention sentence, for the end of "How long it is kept": -->
+<p>Answers for job forms are kept until you remove one in <code>/answers</code> or send <code>/delete</code>.</p>
+<!-- ===== END BLOCK B ===== -->
