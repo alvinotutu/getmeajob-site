@@ -24,6 +24,10 @@
     3. Add BLOCK B's retention sentence to the end of "How long it is kept".
     4. Change "Last updated" to the switch-on date.
 
+  BLOCK C, jobs and education sent to the extension (app cards #2089 and #1382): goes live before
+  sw_nhs_entries or COMPLETE is switched on, whichever is first. Paste it into privacy.html at the
+  end of "The browser extension (optional)" (#extension) and change "Last updated".
+
   Sources (app repo): docs/dpia-assistant.md (the "Longer memory" and "Stored form answers" rows,
   Retention, the sensitive-item paragraph, the risk table), src/getmeajob/chat/facts.md ({{memory:}})
   and src/getmeajob/notify/messages_gated.py. Change this file if they change.
@@ -48,8 +52,14 @@
 <!-- ===== BLOCK B: COMPLETE ===== -->
 <h2 id="form-answers">Answers for job forms (optional)</h2>
 <p>In <code>/answers</code> you can save what you would say when a job form asks your nationality, whether you are happy to relocate, your current salary, your notice period and when you could start. They are your own words or taps, up to 80 characters each; current salary is optional, and you can skip it.</p>
-<p>They are used only once you confirm them in the browser extension, and never used to decide anything about you. They are never suggested or changed by AI, never sent to an AI company and never logged. Only a value you confirmed goes to your own browser extension, which puts it only into a box whose label asks for it, never into equality monitoring questions or someone else's section. Your nationality never says anything about your right to work. If you change an answer, it is not used again until you confirm it in the extension.</p>
+<p>They are used only once you confirm them in the browser extension, and never used to decide anything about you. They are never suggested or changed by AI, never sent to an AI company and never logged. The extension shows your saved answers so that you can confirm them. It only puts confirmed ones into a form, and only into a box whose label asks for it, never into equality monitoring questions or someone else's section. Your nationality never says anything about your right to work. If you change an answer, it is not used again until you confirm it in the extension.</p>
 <p>You can see, change or remove each one in <code>/answers</code>. <code>/export</code> includes them and <code>/delete</code> removes them.</p>
+<p><strong>Answers you ask it to remember.</strong> If you type a short answer into a form and tap Remember this answer, GetMeAJob keeps the question and your answer (up to 80 characters, at most 20 answers) and uses it only for the same question. We will not save answers about pay, right to work, criminal records or declarations. You can see and remove each one in <code>/answers</code>. <code>/export</code> includes them and <code>/delete</code> removes them.</p>
+<p><strong>Questions on the form.</strong> The extension sends us the form's questions and headings, never the page's address, and never what you have typed unless you tap Remember this answer. Our AI provider gets those questions and headings, with the facts in your approved profile (not your contact details), so that it can match each box to a part of your profile. For open questions it also gets the advert, and drafts answers for you to check. We do not pass on questions that we recognise as being about pay, when you could start, health, convictions, equality monitoring, nationality, visas, referees or declarations. We record that the AI was used, not the text.</p>
 <!-- BLOCK B retention sentence, for the end of "How long it is kept": -->
 <p>Answers for job forms are kept until you remove one in <code>/answers</code> or send <code>/delete</code>.</p>
 <!-- ===== END BLOCK B ===== -->
+
+<!-- ===== BLOCK C: SW_NHS_ENTRIES or COMPLETE, whichever is switched on first ===== -->
+<p><strong>Your jobs and education.</strong> For the job you choose, the extension also gets each job's title, employer, location, dates and description, and your education (school, qualification, subject and dates), from your approved CV and profile, so that it can fill in those parts of the form.</p>
+<!-- ===== END BLOCK C ===== -->
