@@ -1,55 +1,65 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" class="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GetMeAJob: your job search, done with you</title>
-<meta name="description" content="A UK job-search helper in Telegram: daily matching jobs, a tailored CV and cover letter from your own facts, and every application tracked.">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#18224F" media="(prefers-color-scheme: dark)">
+<title>GetMeAJob: Tavvo, your job agent</title>
+<meta name="description" content="Tavvo is the job agent in GetMeAJob, for people looking for work in the UK: matching jobs each morning, a CV and cover letter from your own facts, and every application tracked.">
+<meta name="theme-color" content="#17225C" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1030" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/gmj.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="logo.svg" alt="" width="32" height="32"> GetMeAJob</a>
-    <nav class="site-nav" aria-label="Main"><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a class="nav-cta" href="https://api.getmeajob.vhanp.com/web/chat">Sign in</a></nav>
+<div class="frame">
+
+<header class="side">
+  <div class="side-in">
+    <div class="who">
+      <span class="mark" aria-hidden="true"><i></i></span>
+      <div class="who-text">
+        <p class="name">Tavvo</p>
+        <p class="sub">Your job agent in GetMeAJob</p>
+      </div>
+      <a class="signin" href="https://api.getmeajob.vhanp.com/web/chat">Sign in</a>
+    </div>
+    <h1 id="title">Tavvo does the slow parts of your job search.</h1>
+    <p>It finds UK jobs that fit you each morning, writes a CV and cover letter for each one from your own facts, and keeps track of every application. It never applies anywhere without your tap.</p>
+    <section class="ask" aria-labelledby="invite">
+      <h2 id="invite">Joining is by invitation</h2>
+      <p>GetMeAJob is in a small private pilot, open only to invited people.</p>
+      <a class="button" href="mailto:support@getmeajob.vhanp.com?subject=GetMeAJob%20invite">Ask for an invite</a>
+    </section>
+    <nav class="side-nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#faq">Questions</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
   </div>
 </header>
 
+<div>
 <main id="main">
-<section class="hero" aria-labelledby="title">
-  <div class="wrap">
-    <div>
-      <p class="pilot">It is in a small private pilot, open only to invited people.</p>
-      <h1 id="title">Your job search, done with you.</h1>
-      <p class="lead">GetMeAJob is a job-search helper for people looking for work in the UK. It works inside Telegram: it finds jobs that fit you, writes a CV and cover letter for each one from your own facts, and keeps track of every application.</p>
-      <div class="hero-actions">
-        <a class="button" href="mailto:support@getmeajob.vhanp.com?subject=GetMeAJob%20invite">Ask for an invite</a>
-        <a class="button secondary" href="#how">How it works</a>
-      </div>
-      <p class="signin-note">Already using GetMeAJob? <a href="#web">Chat in your browser</a> or <a href="https://api.getmeajob.vhanp.com/web/chat">sign in</a>.</p>
+
+<div class="section"><div class="wrap">
+  <div class="preview" role="img" aria-label="An example of the chat: GetMeAJob sends jobs that fit, the user asks for a CV for one, and a tailored CV and cover letter come back, checked against their profile.">
+    <div class="preview-top" aria-hidden="true">
+      <img src="logo.svg" alt="" width="32" height="32">
+      <div>GetMeAJob<small>Your job-search helper</small></div>
     </div>
-    <div class="preview" role="img" aria-label="An example of the chat: GetMeAJob sends jobs that fit, the user asks for a CV for one, and a tailored CV and cover letter come back, checked against their profile.">
-      <div class="preview-top" aria-hidden="true">
-        <img src="logo.svg" alt="" width="32" height="32">
-        <div>GetMeAJob<small>Your job-search helper</small></div>
+    <div aria-hidden="true">
+      <div class="bubble bot"><strong>Good morning. 2 new jobs for you today:</strong>
+        <span class="job"><b>Care Assistant</b><span class="muted">Leeds · £12.60 an hour · 2 miles</span></span>
+        <span class="job"><b>Support Worker</b><span class="muted">Bradford · £24,500 · 9 miles</span></span>
       </div>
-      <div aria-hidden="true">
-        <div class="bubble bot"><strong>Good morning. 2 new jobs for you today:</strong>
-          <span class="job"><b>Care Assistant</b><span class="muted">Leeds · £12.60 an hour · 2 miles</span></span>
-          <span class="job"><b>Support Worker</b><span class="muted">Bradford · £24,500 · 9 miles</span></span>
-        </div>
-        <div class="bubble me">CV for the Care Assistant job please</div>
-        <div class="bubble bot">Done. Checked against your profile.
-          <span class="chip"><span class="tick">✓</span> Jane-Roe-CV.pdf</span> <span class="chip"><span class="tick">✓</span> Jane-Roe-Cover-Letter.pdf</span>
-        </div>
+      <div class="bubble me">CV for the Care Assistant job please</div>
+      <div class="bubble bot">Done. Checked against your profile.
+        <span class="chip"><span class="tick">✓</span> Jane-Roe-CV.pdf</span> <span class="chip"><span class="tick">✓</span> Jane-Roe-Cover-Letter.pdf</span>
       </div>
     </div>
   </div>
-</section>
+</div></div>
 
 <section class="section" aria-labelledby="what">
   <div class="wrap">
@@ -117,5 +127,8 @@
     <p class="credit">Job listings include public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
   </div>
 </footer>
+</div>
+
+</div>
 </body>
 </html>
