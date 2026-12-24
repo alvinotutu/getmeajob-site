@@ -56,7 +56,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
 @media (min-width: 700px) { html:not(.home) { scroll-padding-top: calc(var(--band-h) + 16px); } } /* under the sticky band */
-body { margin: 0; font: 400 1.0625rem/1.5 var(--font); color: var(--ink); background: var(--bg); overflow-wrap: break-word; }
+body { margin: 0; font: 400 1.0625rem/1.5 var(--font); color: var(--ink); background: var(--bg); overflow-wrap: anywhere; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; }
 a { color: var(--brand); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
@@ -83,8 +83,8 @@ code { font-family: var(--mono); font-size: 0.92em; background: var(--surface-2)
 /* --- the home page's frame: Tavvo's night panel, and the page beside it, as in the chat --- */
 .side, .band { --focus: var(--night-focus); background: var(--night); color: var(--night-ink); border-bottom: 1px solid var(--night-line); }
 .side-in { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 16px; }
-.who { display: flex; align-items: center; gap: 12px; }
-.who-text { flex: 1; min-width: 0; }
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } /* with large letters Sign in goes under the name */
+.who-text { flex: 1 1 6rem; min-width: 0; }
 .name { font-size: 1.125rem; line-height: 1.1; font-weight: 700; }
 .sub { font-size: 0.875rem; line-height: 1.35; color: var(--night-muted); }
 .signin { flex: none; background: none; border-color: var(--night-muted); color: var(--night-ink); }
@@ -104,6 +104,7 @@ code { font-family: var(--mono); font-size: 0.92em; background: var(--surface-2)
 .ask .button { background: var(--ask-ink); border-color: var(--ask-ink); color: #fff; }
 .ask .button:hover { background: #2A1405; }
 .side-nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+@media (max-width: 400px) { .side-nav { gap: 0 16px; } } /* the three links stay on one row */
 .side-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--night-ink); }
 
 /* the page column: as wide as the chat's talk */
@@ -172,17 +173,17 @@ details p { padding-bottom: 16px; max-width: 42rem; }
   .col { padding: 32px 32px 48px; }
   .example figcaption { padding: 12px 24px; }
   .talk { padding: 24px; }
-  .rows li { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 24px; }
+  .rows li { display: grid; grid-template-columns: min(15rem, 50%) minmax(0, 1fr); gap: 24px; }
   .rows p { margin-top: 0; }
   .foot { padding: 0 32px 48px; }
 }
-/* it stays in view only when the window is tall enough to hold all of it (measured: 728px at 1280, 828px at 900) */
-@media (min-width: 80em) and (min-height: 46em), (min-width: 56.25em) and (min-height: 52em) { .side-in { position: sticky; top: 0; } }
+/* it stays in view only when the window is tall enough to hold all of it (measured: 754px at 1280, 854px at 900) */
+@media (min-width: 80em) and (min-height: 48em), (min-width: 56.25em) and (min-height: 54em) { .side-in { position: sticky; top: 0; } }
 
 /* --- the band on privacy and connected: the panel's top row, on every width --- */
 .wrap { width: min(72rem, 100% - 32px); margin-inline: auto; }
 .band .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 0 24px; min-height: var(--band-h); padding: 5px 0; }
-.brand { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; min-height: 44px; color: var(--night-ink); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 12px; flex: 1 1 10rem; min-width: 0; min-height: 44px; color: var(--night-ink); text-decoration: none; }
 .brand:hover { color: var(--night-ink); }
 .name, .sub { display: block; }
 .band .side-nav { flex-basis: 100%; }
@@ -219,7 +220,7 @@ details p { padding-bottom: 16px; max-width: 42rem; }
 }
 
 /* --- the Gmail page (connected); .btn is kept by name for its script --- */
-.panel { max-width: 36rem; margin: 32px auto 48px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(1.4rem, 1rem + 2vw, 2.2rem); }
+.panel { max-width: 36rem; margin: 32px auto 48px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 5vw, 36px); }
 .codebox {
   display: block; width: 100%; padding: 14px 12px; border: 1.5px solid var(--line-strong); border-radius: 12px;
   background: var(--surface-2); color: var(--ink); font: 1.1rem/1.4 var(--mono); word-break: break-all; resize: none;
