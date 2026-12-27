@@ -105,6 +105,7 @@ code { font-family: var(--mono); font-size: 0.92em; background: var(--surface-2)
 .ask .button:hover { background: #2A1405; }
 .side-nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
 @media (max-width: 400px) { .side-nav { gap: 0 10px; } } /* the four links stay on one row at 375px */
+@media (max-width: 374px) { .side-nav { display: grid; grid-template-columns: 1fr 1fr; } } /* narrower: two rows of two */
 .side-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--night-ink); }
 
 /* the page column: as wide as the chat's talk */
